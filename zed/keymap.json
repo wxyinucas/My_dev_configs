@@ -1,0 +1,753 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+      "use_key_equivalents": true,
+      "bindings": {
+        // ===== 核心系统与全局后门 =====
+        "cmd-shift-p": "command_palette::Toggle",
+        "cmd-q": "zed::Quit",
+  
+        // ===== 下拉菜单与代码补全列表控制 =====
+        "down": "menu::SelectNext",
+        "up": "menu::SelectPrevious",
+        "tab": "menu::SelectNext",
+        "shift-tab": "menu::SelectPrevious",
+        "enter": "menu::Confirm",
+        "escape": "menu::Cancel",
+        "ctrl-c": "menu::Cancel"
+      }
+    },
+    {
+      "context": "menu",
+      "bindings": {
+        // 允许在多级菜单中左右展开/折叠
+        "right": "menu::SelectChild",
+        "left": "menu::SelectParent"
+      }
+    },
+    {
+      "context": "Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        // ===== 维持 Insert 模式不瘫痪的基础按键 =====
+        "escape": "editor::Cancel",
+        "backspace": "editor::Backspace",
+        "shift-backspace": "editor::Backspace",
+        "delete": "editor::Delete",
+        "tab": "editor::Tab",
+        "shift-tab": "editor::Backtab",
+  
+        // ===== 基础剪贴板与撤销 =====
+        "cmd-x": "editor::Cut",
+        "cmd-c": "editor::Copy",
+        "cmd-v": "editor::Paste",
+        "cmd-z": "editor::Undo",
+        "cmd-shift-z": "editor::Redo",
+        "cmd-a": "editor::SelectAll",
+  
+        // ===== 基础 macOS 光标移动 (防止在 Insert 模式下寸步难行) =====
+        "up": "editor::MoveUp",
+        "down": "editor::MoveDown",
+        "left": "editor::MoveLeft",
+        "right": "editor::MoveRight",
+        "alt-left": "editor::MoveToPreviousWordStart",
+        "alt-right": "editor::MoveToNextWordEnd",
+        "cmd-left":["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": true }],
+        "cmd-right":["editor::MoveToEndOfLine", { "stop_at_soft_wraps": true }],
+        
+        // ===== 基础 macOS 快捷删除 =====
+        "alt-backspace":["editor::DeleteToPreviousWordStart", { "ignore_newlines": false, "ignore_brackets": false }],
+        "cmd-backspace": "editor::DeleteToBeginningOfLine",
+
+        // ===== 查找与替换 =======
+        "cmd-f": "buffer_search::Deploy",
+        "cmd-r": "buffer_search::DeployReplace",
+        "cmd-shift-f": "pane::DeploySearch",
+
+        // ====== Goto 与 Rename =======
+        "f1": "editor::GoToDefinition",
+        "f2": "editor::FindAllReferences",
+        "f4": "editor::Rename",
+
+         "cmd-.": "editor::ToggleCodeActions",
+         // "shift-k": "editor::ToggleInlayHints",
+         "cmd-shift-i": "editor::Format",
+         "cmd-/": "editor::ToggleComments",
+         "alt-tab": "editor::AcceptEditPrediction",
+         "alt-.": "editor::OpenContextMenu",
+         "alt-,": "assistant::InlineAssist",
+         "alt-m": "editor::ShowSignatureHelp",
+         
+      }
+    },
+    {
+      "context": "Editor && mode == full",
+      "use_key_equivalents": true,
+      "bindings": {
+        // ===== 主编辑器换行逻辑 =====
+        "enter": "editor::Newline",
+        "shift-enter": "editor::Newline",
+        "cmd-e": "buffer_search::UseSelectionForFind",
+        "alt-l": "agent::AddSelectionToThread",
+      }
+    },
+    {
+      "context": "Editor && mode == auto_height",
+      "use_key_equivalents": true,
+      "bindings": {
+        // ===== 单行输入框（如重命名、搜索框）的换行/确认逻辑 =====
+        "shift-enter": "editor::Newline"
+      }
+    },
+    {
+      "context": "Editor && renaming",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "editor::ConfirmRename",
+        "escape": "editor::Cancel"
+      },
+    },
+    {
+      "context": "Editor && showing_completions",
+      "use_key_equivalents": true,
+      "bindings": {
+        // 补全框弹出时的上下选择
+        "up": "editor::ContextMenuPrevious",
+        "down": "editor::ContextMenuNext",
+        
+        // 补全框弹出时的确认
+        "enter": "editor::ConfirmCompletion",
+        "shift-enter": "editor::ConfirmCompletionReplace",
+        "tab": "editor::ComposeCompletion"
+      }
+    },
+    {
+      "context": "Editor && showing_code_actions",
+      "use_key_equivalents": true,
+      "bindings": {
+        "up": "editor::ContextMenuPrevious",
+        "down": "editor::ContextMenuNext",
+        "enter": "editor::ConfirmCodeAction"
+      }
+    },
+    {
+      "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
+      "bindings": {
+        "tab": "editor::AcceptEditPrediction"
+      }
+    },
+    {
+      "context": "AcpThread > Editor",
+      "bindings": {
+        // 新版右侧 Agent 面板：Enter 发送，Shift-Enter 换行
+        "enter": "editor::Newline",
+        "cmd-enter": "agent::SendImmediately", //agent::Chat
+      }
+    },
+    {
+      "context": "InlineAssistant > Editor",
+      "bindings": {
+        // 行内 Cmd+Enter 唤出的 AI 框：Enter 发送，Shift-Enter 换行
+        "enter": "menu::Confirm",
+        "shift-enter": "editor::Newline",
+      }
+    },
+    {
+      "context": "Picker > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "menu::Cancel",
+        "up": "menu::SelectPrevious",
+        "down": "menu::SelectNext",
+        "tab": "picker::ConfirmCompletion",
+        "alt-enter": ["picker::ConfirmInput", { "secondary": false }],
+        "cmd-alt-enter": ["picker::ConfirmInput", { "secondary": true }],
+      },
+    },
+    {
+      "context": "Workspace",
+      "use_key_equivalents": true,
+      "bindings":{
+        "ctrl-t": "workspace::NewTerminal",
+        "cmd-s": "workspace::Save",
+        // "ctrl-tab": "tab_switcher::Toggle",
+        "cmd-p": "file_finder::Toggle",
+        "ctrl-w j": "workspace::ActivatePaneLeft",
+        "ctrl-w l": "workspace::ActivatePaneRight",
+        "ctrl-w k": "workspace::ActivatePaneDown",
+        "ctrl-w i": "workspace::ActivatePaneUp",
+        "ctrl-w a": ["pane::CloseAllItems", { "close_pinned": false }],
+        "cmd-1": "project_panel::Toggle",
+        "cmd-3": "terminal_panel::Toggle",
+        "cmd-7": "outline_panel::Toggle",
+        "cmd-4":"multi_workspace::ToggleWorkspaceSidebar",
+        "cmd-5": "agent::Toggle",
+        "cmd-6": "diagnostics::Deploy",
+      }
+    },
+    {
+      "context": "Workspace && !Terminal",
+      "use_key_equivalents": true,
+      "bindings": {
+        "cmd-n": "workspace::NewFile",
+        "cmd-2": "task::Spawn",
+        // All task parameters are captured and unchanged between reruns by default.
+        // Use the `"reevaluate_context"` parameter to control this.
+        "cmd-alt-r": ["task::Rerun", { "reevaluate_context": false }],
+        "ctrl-alt-shift-r": ["task::Spawn", { "reveal_target": "center" }],
+        // also possible to spawn tasks by name:
+        // "foo-bar": ["task::Spawn", { "task_name": "MyTask", "reveal_target": "dock" }]
+        // or by tag:
+        // "foo-bar": ["task::Spawn", { "task_tag": "MyTag" }],
+      },
+    },
+    {
+      "context": "Terminal",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-cmd-space": "terminal::ShowCharacterPalette",
+        "cmd-c": "terminal::Copy",
+        "cmd-v": "terminal::Paste",
+        "cmd-f": "buffer_search::Deploy",
+        "cmd-a": "editor::SelectAll",
+        "cmd-k": "terminal::Clear",
+        "cmd-n": "workspace::NewTerminal",
+        "ctrl-enter": "assistant::InlineAssist",
+        "ctrl-_": null, // emacs undo
+        // Some nice conveniences
+        "cmd-backspace": ["terminal::SendKeystroke", "ctrl-u"], // clear line
+        "alt-delete": ["terminal::SendText", "\u001bd"], // alt-d: delete word forward
+        "cmd-delete": ["terminal::SendKeystroke", "ctrl-k"], // delete to end of line
+        "cmd-right": ["terminal::SendKeystroke", "ctrl-e"],
+        "cmd-left": ["terminal::SendKeystroke", "ctrl-a"],
+        // Terminal.app compatibility
+        "alt-left": ["terminal::SendText", "\u001bb"],
+        "alt-right": ["terminal::SendText", "\u001bf"],
+        "alt-b": ["terminal::SendText", "\u001bb"],
+        "alt-f": ["terminal::SendText", "\u001bf"],
+        "ctrl-delete": ["terminal::SendText", "\u001b[3;5~"],
+        // There are conflicting bindings for these keys in the global context.
+        // these bindings override them, remove at your own risk:
+        "up": ["terminal::SendKeystroke", "up"],
+        "pageup": ["terminal::SendKeystroke", "pageup"],
+        "down": ["terminal::SendKeystroke", "down"],
+        "pagedown": ["terminal::SendKeystroke", "pagedown"],
+        "escape": ["terminal::SendKeystroke", "escape"],
+        "enter": ["terminal::SendKeystroke", "enter"],
+        "ctrl-c": ["terminal::SendKeystroke", "ctrl-c"],
+        "ctrl-r": ["terminal::SendKeystroke", "ctrl-r"],
+        "ctrl-backspace": ["terminal::SendKeystroke", "ctrl-w"],
+        "shift-pageup": "terminal::ScrollPageUp",
+        "cmd-up": "terminal::ScrollPageUp",
+        "shift-pagedown": "terminal::ScrollPageDown",
+        "cmd-down": "terminal::ScrollPageDown",
+        "shift-up": "terminal::ScrollLineUp",
+        "shift-down": "terminal::ScrollLineDown",
+        "shift-home": "terminal::ScrollToTop",
+        "cmd-home": "terminal::ScrollToTop",
+        "shift-end": "terminal::ScrollToBottom",
+        "cmd-end": "terminal::ScrollToBottom",
+        // Using `ctrl-shift-space` in Zed requires disabling the macOS global shortcut.
+        // System Preferences->Keyboard->Keyboard Shortcuts->Input Sources->Select the previous input source (uncheck)
+        "ctrl-shift-space": "terminal::ToggleViMode",
+        "ctrl-alt-up": "pane::SplitUp",
+        "ctrl-alt-down": "pane::SplitDown",
+        "ctrl-alt-left": "pane::SplitLeft",
+        "ctrl-alt-right": "pane::SplitRight",
+        "cmd-d": "pane::SplitRight",
+        "cmd-alt-r": "terminal::RerunTask",
+        "cmd->": "agent::AddSelectionToThread",
+      },
+    },
+    {
+      "context": "Pane",
+      "use_key_equivalents": true,
+      "bindings": {
+        "cmd-w": ["pane::CloseActiveItem", { "close_pinned": false }],
+        "cmd-shift-w": "pane::CloseActiveItem",
+        "ctrl-tab": "pane::ActivateNextItem",
+        "ctrl-shift-tab": "pane::ActivatePreviousItem"
+      },
+    },
+    {
+      "context": "BufferSearchBar",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "buffer_search::Dismiss",
+        "tab": "buffer_search::FocusEditor",
+        "enter": "search::SelectNextMatch",
+        "shift-enter": "search::SelectPreviousMatch",
+        "cmd-shift-enter": "editor::ToggleFoldAll",
+        "alt-enter": "search::SelectAllMatches",
+        "cmd-f": "search::FocusSearch",
+        "cmd-alt-f": "search::ToggleReplace",
+        "cmd-alt-l": "search::ToggleSelection",
+        "cmd-shift-o": "outline::Toggle",
+      },
+    },
+    {
+      "context": "BufferSearchBar && in_replace > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "search::ReplaceNext",
+        "cmd-enter": "search::ReplaceAll",
+      },
+    },
+    {
+      "context": "BufferSearchBar && !in_replace > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-enter": "editor::Newline",
+        "shift-enter": "search::SelectPreviousMatch",
+      },
+    },
+    {
+      "context": "BufferSearchBar && !in_replace > Editor",
+      "bindings": {
+        "up": "search::PreviousHistoryQuery",
+        "down": "search::NextHistoryQuery",
+      },
+    },
+    {
+      "context": "ProjectSearchBar",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "project_search::ToggleFocus",
+        "cmd-shift-j": "project_search::ToggleFilters",
+        "cmd-shift-enter": "project_search::ToggleAllSearchResults",
+        "cmd-shift-f": "search::FocusSearch",
+        "cmd-shift-h": "search::ToggleReplace",
+        "alt-cmd-g": "search::ToggleRegex",
+        "alt-cmd-x": "search::ToggleRegex",
+      },
+    },
+    {
+      "context": "ProjectSearchBar > Editor",
+      "bindings": {
+        "up": "search::PreviousHistoryQuery",
+        "down": "search::NextHistoryQuery",
+        // 全局搜索框：回车看下一个结果，Shift-回车看上一个
+        "enter": "menu::Confirm",
+        "shift-enter": "search::SelectPreviousMatch"
+      },
+    },
+    {
+      "context": "ProjectSearchBar && in_replace > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "search::ReplaceNext",
+        "cmd-enter": "search::ReplaceAll",
+      },
+    },
+    {
+      "context": "ProjectSearchBar && !in_replace > Editor",
+      "bindings": {
+        "ctrl-enter": "editor::Newline",
+      },
+    },
+    {
+      "context": "ProjectSearchView",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "project_search::ToggleFocus",
+        "cmd-shift-j": "project_search::ToggleFilters",
+        "cmd-shift-enter": "project_search::ToggleAllSearchResults",
+        "cmd-shift-h": "search::ToggleReplace",
+        "alt-cmd-g": "search::ToggleRegex",
+        "alt-cmd-x": "search::ToggleRegex",
+      },
+    },
+    {
+      "context": "AgentDiff",
+      "use_key_equivalents": true,
+      "bindings": {
+        "cmd-y": "agent::Keep",
+        "cmd-alt-y": "agent::Keep",
+        "cmd-alt-z": "agent::Reject",
+        "shift-alt-y": "agent::KeepAll",
+        "shift-alt-z": "agent::RejectAll",
+      },
+    },
+    {
+      "context": "Editor && editor_agent_diff",
+      "use_key_equivalents": true,
+      "bindings": {
+        "cmd-y": "agent::Keep",
+        "cmd-alt-y": "agent::Keep",
+        "cmd-alt-z": "agent::Reject",
+        "shift-alt-y": "agent::KeepAll",
+        "shift-alt-z": "agent::RejectAll",
+        "shift-ctrl-r": "agent::OpenAgentDiff",
+      },
+    },
+    {
+      "context": "AgentPanel",
+      "use_key_equivalents": true,
+      "bindings": {
+        "cmd-n": "agent::NewThread",
+        "cmd-alt-c": "agent::OpenSettings",
+        "cmd-alt-l": "agent::OpenRulesLibrary",
+        "cmd-alt-p": "agent::ManageProfiles",
+        "cmd-i": "agent::ToggleProfileSelector",
+        "shift-tab": "agent::CycleModeSelector",
+        "cmd-alt-/": "agent::ToggleModelSelector",
+        "alt-tab": "agent::CycleFavoriteModels",
+        "cmd-alt-m": "agent::ToggleOptionsMenu",
+        "cmd-alt-shift-n": "agent::ToggleNewThreadMenu",
+        "shift-alt-escape": "agent::ExpandMessageEditor",
+        "cmd->": "agent::AddSelectionToThread",
+        // "cmd-shift-e": "project_panel::ToggleFocus",
+        "cmd-y": "agent::AllowOnce",
+        "cmd-alt-a": "agent::OpenPermissionDropdown",
+        "cmd-alt-z": "agent::RejectOnce",
+        "ctrl-tab": "agents_sidebar::ToggleThreadSwitcher",
+        "ctrl-shift-tab": ["agents_sidebar::ToggleThreadSwitcher", { "select_last": true }],
+      },
+    },
+    {
+      "context": "AgentPanel > Markdown",
+      "use_key_equivalents": true,
+      "bindings": {
+        "cmd-c": "markdown::CopyAsMarkdown",
+      },
+    },
+    {
+      "context": "ProjectPanel",
+      "use_key_equivalents": true,
+      "bindings": {
+        "left": "project_panel::CollapseSelectedEntry",
+        "cmd-left": "project_panel::CollapseAllEntries",
+        "right": "project_panel::ExpandSelectedEntry",
+        "cmd-n": "project_panel::NewFile",
+        "cmd-d": "project_panel::Duplicate",
+        "alt-cmd-n": "project_panel::NewDirectory",
+        "cmd-x": "project_panel::Cut",
+        "cmd-c": "project_panel::Copy",
+        "cmd-v": "project_panel::Paste",
+        "cmd-alt-c": "workspace::CopyPath",
+        "alt-cmd-shift-c": "workspace::CopyRelativePath",
+        "cmd-z": "project_panel::Undo",
+        "cmd-shift-z": "project_panel::Redo",
+        "enter": "project_panel::Rename",
+        "f4": "project_panel::Rename",
+        "backspace": ["project_panel::Trash", { "skip_prompt": false }],
+        "delete": ["project_panel::Trash", { "skip_prompt": false }],
+        "cmd-backspace": ["project_panel::Trash", { "skip_prompt": true }],
+        "cmd-delete": ["project_panel::Delete", { "skip_prompt": false }],
+        "alt-cmd-r": "project_panel::RevealInFileManager",
+        "ctrl-shift-enter": "workspace::OpenWithSystem",
+        "alt-d": "project_panel::CompareMarkedFiles",
+        "cmd-alt-backspace": ["project_panel::Delete", { "skip_prompt": false }],
+        "cmd-alt-shift-f": "project_panel::NewSearchInDirectory",
+        "shift-down": "menu::SelectNext",
+        "shift-up": "menu::SelectPrevious",
+        "escape": "project_panel::ToggleFocus",
+      },
+    },
+    {
+      "context": "ProjectPanel && not_editing",
+      "use_key_equivalents": true,
+      "bindings": {
+        "space": "project_panel::Open",
+      },
+    },
+    {
+      "context": "OutlinePanel && not_editing",
+      "use_key_equivalents": true,
+      "bindings": {
+        "left": "outline_panel::CollapseSelectedEntry",
+        "right": "outline_panel::ExpandSelectedEntry",
+        "cmd-alt-c": "workspace::CopyPath",
+        "alt-cmd-shift-c": "workspace::CopyRelativePath",
+        "alt-cmd-r": "outline_panel::RevealInFileManager",
+        "space": "outline_panel::OpenSelectedEntry",
+        "shift-down": "menu::SelectNext",
+        "shift-up": "menu::SelectPrevious",
+        "alt-enter": "editor::OpenExcerpts",
+        "cmd-alt-enter": "editor::OpenExcerptsSplit",
+      },
+    },
+    {
+      "context": "Editor && multibuffer",
+      "use_key_equivalents": true,
+      "bindings": {
+        "cmd-up": "editor::MoveToStartOfExcerpt",
+        "cmd-down": "editor::MoveToStartOfNextExcerpt",
+        "cmd-shift-up": "editor::SelectToStartOfExcerpt",
+        "cmd-shift-down": "editor::SelectToStartOfNextExcerpt",
+        "cmd-o": "editor::OpenExcerpts"
+      },
+    },
+    // vim
+    {
+        "context": "VimControl && !menu",
+        "bindings": {
+          // ===== 核心移动与编辑 =====
+          "h": ["vim::PushObject", { "around": false }],
+          "a": ["vim::PushObject", { "around": true }],
+          "up": "vim::Up",
+          "down": "vim::Down",
+          "left": "vim::Left",
+          "right": "vim::Right",
+          "j": "vim::Left",
+          "k": "vim::Down",
+          "i": "vim::Up",
+          "l": "vim::Right",
+          "w": "vim::NextWordStart",
+          "e": "vim::NextWordEnd",
+          "b": "vim::PreviousWordStart",
+          "shift-g": "vim::EndOfDocument",
+          "g g": "vim::StartOfDocument",
+          "0": "vim::StartOfLine",
+          "$": "vim::EndOfLine",
+          "^": "vim::FirstNonWhitespace",
+          "f":["vim::PushFindForward", { "before": false, "multiline": false }],
+          "t":["vim::PushFindForward", { "before": true, "multiline": false }],
+          "shift-f":["vim::PushFindBackward", { "after": false, "multiline": false }],
+          "shift-t":["vim::PushFindBackward", { "after": true, "multiline": false }],
+          ";": "vim::RepeatFind",
+          ",": "vim::RepeatFindReversed",
+          "%":["vim::Matching", { "match_quotes": true }],
+          
+          // ===== 模式切换 =====
+          "escape": "vim::SwitchToNormalMode",
+          "ctrl-[": "vim::SwitchToNormalMode",
+          "v": "vim::ToggleVisual",
+          "shift-v": "vim::ToggleVisualLine",
+          "ctrl-v": "vim::ToggleVisualBlock",
+          "shift-r": "vim::ToggleReplace",
+          
+          // ===== 翻页与滚动 =====
+          "ctrl-f": "vim::PageDown",
+          "ctrl-b": "vim::PageUp",
+          "ctrl-d": "vim::ScrollDown",
+          "ctrl-u": "vim::ScrollUp",
+          "z t": "editor::ScrollCursorTop",
+          "z z": "editor::ScrollCursorCenter",
+          "z b": "editor::ScrollCursorBottom",
+    
+          // ===== 查找与重复 =====
+          "/": "vim::Search",
+          "?": ["vim::Search", { "backwards": true }],
+          "n": "vim::MoveToNextMatch",
+          "shift-n": "vim::MoveToPreviousMatch",
+          ".": "vim::Repeat",
+          // ===== 快速查找当前单词 =====
+          "*": "vim::MoveToNext",
+          "#": "vim::MoveToPrevious",
+    
+          // ===== 数字与计数 =====
+          "1": ["vim::Number", 1], "2":["vim::Number", 2], "3": ["vim::Number", 3],
+          "4":["vim::Number", 4], "5": ["vim::Number", 5], "6":["vim::Number", 6],
+          "7": ["vim::Number", 7], "8":["vim::Number", 8], "9": ["vim::Number", 9]
+        }
+      },
+      {
+        "context": "vim_mode == normal",
+        "bindings": {
+          "h": "vim::InsertBefore",
+          "a": "vim::InsertAfter",
+          "c": "vim::PushChange",
+          "shift-c": "vim::ChangeToEndOfLine",
+          "d": "vim::PushDelete",
+          "shift-d": "vim::DeleteToEndOfLine",
+          "x": "vim::DeleteRight",
+          "shift-x": "vim::DeleteLeft",
+          "y": "vim::PushYank",
+          "shift-y": "vim::YankLine",
+          "p": "vim::Paste",
+          "shift-p": ["vim::Paste", { "before": true }],
+          "u": "vim::Undo",
+          "ctrl-r": "vim::Redo",
+          ">": "vim::PushIndent",
+          "<": "vim::PushOutdent",
+          "=": "vim::PushAutoIndent",
+          "shift-j": "vim::JoinLines",
+          "~": "vim::ChangeCase",
+          "\"": "vim::PushRegister",
+          ":": "command_palette::Toggle",
+          // ===== 插入模式的高级入口 =====
+          "o": "vim::InsertLineBelow",
+          "shift-o": "vim::InsertLineAbove",
+          "shift-i": "vim::InsertFirstNonWhitespace",
+          "shift-a": "vim::InsertEndOfLine",
+          
+          // ===== 单字符替换与全选替换 =====
+          "r": "vim::PushReplace",
+          "s": "vim::Substitute",
+          "shift-s": "vim::SubstituteLine",
+    
+          // ===== 宏录制与播放 (Macros) =====
+          "q": "vim::ToggleRecord",
+          "shift-q": "vim::ReplayLastRecording",
+          "@": "vim::PushReplayRegister",
+    
+          // ===== 标记与跳转 (Marks) =====
+          "m": "vim::PushMark",
+          "'":["vim::PushJump", { "line": true }],
+          "`": ["vim::PushJump", { "line": false }]
+        }
+      },
+      {
+        "context": "vim_mode == visual",
+        "bindings": {
+          "d": "vim::VisualDelete",
+          "x": "vim::VisualDelete",
+          "c": "vim::Substitute",
+          "y": "vim::VisualYank",
+          "p": "vim::Paste",
+          "~": "vim::ChangeCase",
+          ">": "vim::Indent",
+          "<": "vim::Outdent",
+          "=": "vim::AutoIndent",
+          "shift-i": "vim::InsertBefore",
+          "shift-a": "vim::InsertAfter",
+          ":": "vim::VisualCommand"
+        }
+      },
+      {
+        "context": "vim_mode == insert",
+        "bindings": {
+          "ctrl-c": "vim::NormalBefore",
+          "ctrl-[": "vim::NormalBefore",
+          "escape": "vim::NormalBefore",
+        }
+      },
+      {
+         "context": "BufferSearchBar && !in_replace",
+         "bindings": {
+           // ===== 拯救 / 和 ? 搜索框 =====
+           "enter": "vim::SearchSubmit",
+           "escape": "buffer_search::Dismiss"
+         }
+       },
+      {
+        "context": "vim_operator == a || vim_operator == h || vim_operator == c ",
+        "bindings": {
+          // ===== 文本对象 (Text Objects) =====
+          "w": "vim::Word",
+          "p": "vim::Paragraph",
+          "'": "vim::Quotes",
+          "\"": "vim::DoubleQuotes",
+          "`": "vim::BackQuotes",
+          "(":["vim::Parentheses", { "opening": true }],
+          ")": "vim::Parentheses",
+          "b": "vim::Parentheses",
+          "[": ["vim::SquareBrackets", { "opening": true }],
+          "]": "vim::SquareBrackets",
+          "{": ["vim::CurlyBrackets", { "opening": true }],
+          "}": "vim::CurlyBrackets"
+        }
+      },
+      {
+        "context": "vim_operator == c",
+        "bindings": {
+          "c": "vim::CurrentLine",
+          "x": "vim::Exchange",
+          "d": "editor::Rename", // zed specific
+          "s": ["vim::PushChangeSurrounds", {}],
+        },
+      },
+      {
+        // 修复 c3w, cw 的逻辑 (Vim 中 cw 实际上等于 ce)
+        "context": "vim_mode == operator && vim_operator == c",
+        "bindings": {
+          "w": "vim::NextWordEnd",
+          "shift-w": "vim::NextWordEnd"
+        }
+      },
+      {
+        "context": "vim_operator == d",
+        "bindings": {
+          "d": "vim::CurrentLine",
+          "s": "vim::PushDeleteSurrounds",
+          "v": "vim::PushForcedMotion", // "d v"
+          "o": "editor::ToggleSelectedDiffHunks", // "d o"
+          "shift-o": "git::ToggleStaged",
+          "p": "git::Restore", // "d p"
+          "u": "git::StageAndNext", // "d u"
+          "shift-u": "git::UnstageAndNext", // "d shift-u"
+        },
+      },
+      {
+        "context": "vim_operator == y",
+        "bindings": {
+          "y": "vim::CurrentLine",
+          "v": "vim::PushForcedMotion",
+          "s": ["vim::PushAddSurrounds", {}],
+        },
+      },
+      {
+        "context": "vim_operator == ys",
+        "bindings": {
+          "s": "vim::CurrentLine",
+        },
+      },
+      {
+        "context": "vim_operator == >",
+        "bindings": {
+          ">": "vim::CurrentLine",
+        },
+      },
+      {
+        "context": "vim_operator == <",
+        "bindings": {
+          "<": "vim::CurrentLine",
+        },
+      },
+      {
+        "context": "VimControl && !menu || !Editor && !Terminal",
+        "bindings": {
+          // ===== 基础分屏与窗口导航 =====
+          "ctrl-g h": "workspace::ActivatePaneLeft",
+          "ctrl-g l": "workspace::ActivatePaneRight",
+          "ctrl-g k": "workspace::ActivatePaneUp",
+          "ctrl-g j": "workspace::ActivatePaneDown",
+          "ctrl-w v": "pane::SplitVertical",
+          "ctrl-w s": "pane::SplitHorizontal",
+          "ctrl-w c": "pane::CloseActiveItem",
+          "ctrl-w q": "pane::CloseActiveItem"
+        }
+      },
+      {
+        // Handled under a more specific context to avoid conflicts with the
+        // `OpenCurrentFile` keybind from the settings UI
+        "context": "!SettingsWindow",
+        "use_key_equivalents": true,
+        "bindings": {
+          "cmd-,": "zed::OpenSettings",
+        },
+      },
+      {
+        "context": "SettingsWindow",
+        "use_key_equivalents": true,
+        "bindings": {
+          "cmd-w": "workspace::CloseWindow",
+          "escape": "workspace::CloseWindow",
+          "cmd-m": "settings_editor::Minimize",
+          "cmd-f": "search::FocusSearch",
+          "cmd-,": "settings_editor::OpenCurrentFile",
+          "left": "settings_editor::ToggleFocusNav",
+          "cmd-shift-e": "settings_editor::ToggleFocusNav",
+          // todo(settings_ui): cut this down based on the max files and overflow UI
+          "ctrl-1": ["settings_editor::FocusFile", 0],
+          "ctrl-2": ["settings_editor::FocusFile", 1],
+          "ctrl-3": ["settings_editor::FocusFile", 2],
+          "ctrl-4": ["settings_editor::FocusFile", 3],
+          "ctrl-5": ["settings_editor::FocusFile", 4],
+          "ctrl-6": ["settings_editor::FocusFile", 5],
+          "ctrl-7": ["settings_editor::FocusFile", 6],
+          "ctrl-8": ["settings_editor::FocusFile", 7],
+          "ctrl-9": ["settings_editor::FocusFile", 8],
+          "ctrl-0": ["settings_editor::FocusFile", 9],
+          "cmd-{": "settings_editor::FocusPreviousFile",
+          "cmd-}": "settings_editor::FocusNextFile",
+        },
+      },
+]

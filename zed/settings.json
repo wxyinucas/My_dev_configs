@@ -1,0 +1,199 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "agent_servers": {
+    "codex-acp": {
+      "default_config_options": {
+        "reasoning_effort": "medium",
+        "mode": "auto",
+        "model": "gpt-5.4"
+      },
+      "type": "registry"
+    },
+    "github-copilot-cli": {
+      "default_config_options": {
+        "model": "gpt-5.3-codex"
+      },
+      "type": "registry"
+    },
+    "gemini": {
+      "default_mode": "plan",
+      "type": "registry"
+    }
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "context_servers": {},
+  "colorize_brackets": true,
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+    "**/target"
+  ],
+  "project_panel": {
+    "dock": "left",
+    "hide_hidden": false
+  },
+  "languages": {
+    "Markdown": {
+      "hard_tabs": false,
+      "indent_guides": {
+        "coloring": "fixed"
+      }
+    },
+    "Rust": {
+      "indent_guides": {
+        "background_coloring": "indent_aware"
+      }
+    },
+    "TOML": {
+      "formatter": "language_server",
+    }
+  },
+  "prettier": {
+    "allowed": false
+  },
+  "vim": {
+    "toggle_relative_line_numbers": false
+  },
+  "which_key": {
+    "enabled": true
+  },
+  "edit_predictions": {
+    "mode": "subtle",
+    "copilot": {
+      "enable_next_edit_suggestions": false
+    },
+    "provider": "copilot"
+  },
+  "tabs": {
+    "git_status": true
+  },
+  "title_bar": {
+    "show_menus": false
+  },
+  "language_models": {
+    "open_router": {
+      "available_models": [
+        {
+          "name": "openai/gpt-5.4", // 填写你当前真正在用的模型 ID
+          "display_name": "openai/gpt-5.4(Custom 256k)",
+          "max_tokens": 256000, // ⬅️ 这里！将其限制为你想要的上下文大小
+          "supports_tools": true,
+        }
+      ]
+    }
+  },
+  "agent": {
+    "inline_assistant_model": {
+      "provider": "google",
+      "model": "gemini-3.1-pro-preview",
+      "enable_thinking": false
+    },
+    "favorite_models": [
+      {
+        "provider": "openrouter",
+        "model": "openai/gpt-5.4",
+        "enable_thinking": true,
+        "effort": "max"
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "enable_thinking": true,
+        "effort": "max"
+      },
+      {
+        "provider": "google",
+        "model": "gemini-3.1-pro-preview",
+        "enable_thinking": true
+      },
+      {
+        "provider": "copilot_chat",
+        "model": "gpt-5.4",
+        "enable_thinking": true,
+        "effort": "high"
+      }
+    ],
+    "dock": "right",
+    "default_profile": "write",
+    "default_model": {
+      "effort": "max",
+      "enable_thinking": true,
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro"
+    },
+    "thread_summary_model": {
+      "provider": "google",
+      "model": "gemini-3.1-pro-preview",
+    },
+    "model_parameters": []
+  },
+  "terminal": {
+    "font_size": 16.0,
+    "font_family": "MesloLGS NF"
+  },
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": true
+  },
+  "minimap": {
+    "show": "always"
+  },
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000
+    }
+  },
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": true,
+    "show_parameter_hints": true,
+    "show_other_hints": true
+  },
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "check": {
+          "command": "clippy" // 告诉 rust-analyzer 保存时使用 clippy 而不是默认的 check
+        }
+      }
+    }
+  },
+  "file_types": {},
+  "show_whitespaces": "all",
+  "soft_wrap": "editor_width",
+  "base_keymap": "None",
+  "icon_theme": {
+    "mode": "light",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "vim_mode": true,
+  "ui_font_size": 16,
+  "buffer_font_size": 16.0,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "Ayu Dark"
+  }
+}
